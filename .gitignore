@@ -1,0 +1,12 @@
+.gradle/
+.idea/
+build/
+**/build/
+local.properties
+*.iml
+
+target/
+**/target/
+microservicios/data/
+*.mv.db
+*.trace.db
