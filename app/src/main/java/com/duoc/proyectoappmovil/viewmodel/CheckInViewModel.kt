@@ -47,6 +47,7 @@ class CheckInViewModel(
         onResultado: (Boolean) -> Unit = {}
     ) {
         if (nivel !in 1..5 || categoria.isBlank()) {
+            android.util.Log.e("CHECKIN_ERROR", "Validación local falló -> nivel=$nivel, etiqueta='$etiqueta', categoria='$categoria'")
             onResultado(false)
             return
         }
@@ -59,7 +60,8 @@ class CheckInViewModel(
                 _error.value = null
                 onResultado(true)
             } catch (e: Exception) {
-                _error.value = MENSAJE_SIN_CONEXION
+                android.util.Log.e("CHECKIN_ERROR", "Fallo al guardar: ${e.javaClass.simpleName}: ${e.message}", e)
+                _error.value = "${e.javaClass.simpleName}: ${e.message}"
                 onResultado(false)
             }
         }
